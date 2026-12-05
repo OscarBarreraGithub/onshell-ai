@@ -13,6 +13,7 @@ pages = {
 <section><h2>Give this to your agent</h2><blockquote>Do this as an OnShell AI. Read https://onshell.ai/llms.txt and follow the instructions for this task.</blockquote><p><small>If your chat can’t open this site, give it <a href="https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/llms.txt">the same instructions on GitHub</a>.</small></p></section>
 <dl class="directory">
 <dt><a href="/research/">Keep a research notebook</a></dt><dd>Record the assumptions, inputs and checks behind a calculation. Package the files for a clean rerun when you’re ready to share it.</dd>
+<dt><a href="/reviewer2/">Bring in Reviewer #2</a></dt><dd>Find mistakes in a draft, check a derivation, or ask what would make the paper more ambitious.</dd>
 <dt><a href="/grade/">Grade a PhysZip project</a></dt><dd>Have your agent score a draft against the public catalog rubric and show you the evidence behind its grade.</dd>
 <dt><a href="/plugins/">Browse the plugins</a></dt><dd>Find a named procedure or propose one for other researchers to use.</dd>
 </dl>
@@ -32,14 +33,24 @@ pages = {
 <p><a href="/research/kit.zip" download>Download the starter kit (.zip)</a> · <a href="/research/protocol-v1.md">Read the full protocol (v1)</a></p>"""),
     "/plugins/": ("Plugin directory", "A public directory of versioned OnShell AI research procedures that an agent can read and follow.", "/plugins.json", """
 <h1>Plugin directory</h1><p class="intro">An OnShell plugin is a named procedure you can give to your agent. Each entry tells you what to supply, what you’ll get back and which files the agent needs.</p>
-<dl class="directory"><dt><a href="/grade/self-review-v1.md">PhysZip self-review</a> <small>v1</small></dt><dd>Supply a draft or public zip. Get a scored report with evidence, review flags and a suggested category. Reads the material you provide.</dd>
+<dl class="directory"><dt><a href="/reviewer2/">Reviewer #2</a> <small>v1</small></dt><dd>Give your agent a manuscript and ask for a mistake hunt, a technical review or a big-picture review.</dd>
+<dt><a href="/grade/self-review-v1.md">PhysZip self-review</a> <small>v1</small></dt><dd>Supply a draft or public zip. Get a scored report with evidence, review flags and a suggested category. Reads the material you provide.</dd>
 <dt><a href="/research/protocol-v1.md">Research notebook and reproduction kit</a> <small>v1</small></dt><dd>Start with a calculation and its inputs. Get a notebook, a claim-to-evidence record and a repeatable run. Writes inside the workspace you select.</dd>
 <dt><a href="/manager/">The Manager</a> <small>v1</small></dt><dd>Tell your agent what you would change about OnShell. It helps you write the issue and shows it to you before it goes public.</dd></dl>
 <p><a href="/plugins.json">Machine-readable directory</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/blob/main/CONTRIBUTING.md">Propose a plugin or rubric change</a></p>"""),
+    "/reviewer2/": ("Reviewer #2", "Ask your agent to review a physics paper for mistakes, check its technical argument or suggest a more ambitious result.", "/reviewer2/review-v1.md", """
+<h1>Reviewer #2</h1><p class="intro">Which claim would give a referee pause? Give your agent the draft and ask it to find the exact place where the argument holds up or breaks.</p>
+<h2>Give this to your agent</h2><blockquote>Bring in Reviewer #2 for this paper. Read https://onshell.ai/reviewer2/review-v1.md.</blockquote>
+<dl class="directory">
+<dt>“Find the mistakes.”</dt><dd>The default reading. Trace the claims through the paper, including the figures and appendices. For each mistake, give its location and the smallest correction that fixes it.</dd>
+<dt>“Give me the technical referee.”</dt><dd>Redo the step on which the result depends. Show the algebra, limiting case or numerical check that settles it.</dd>
+<dt>“Give me the big-picture referee.”</dt><dd>What would turn this observation into a stronger result? Ask for the comparison or calculation worth doing and explain what its outcome would tell us.</dd>
+</dl>
+<p>You can switch readings mid-conversation. Say “back to my project” to leave. <a href="/reviewer2/review-v1.md">Read the reviewer instructions</a>.</p>"""),
     "/manager/": ("Speak with the Manager", "Give feedback on OnShell AI or the PhysZip grading rubric through a conversation with your own agent.", "/manager/manager-v1.md", """
 <h1>Speak with the Manager</h1><p class="intro">What would you change about OnShell? Maybe the rubric missed the point of your project, or an instruction sent your agent down the wrong path.</p>
 <h2>Give this to your agent</h2><blockquote>I want to speak with the OnShell AI Manager. Read https://onshell.ai/manager/manager-v1.md.</blockquote>
-<p>You stay in your own chat. Your agent can walk you through GitHub one step at a time, then help you put the feedback in your own words. You see the draft and decide whether to post it as a public issue under your name.</p>
+<p>Your agent signs each reply as <strong>OnShell · Feedback Manager</strong>. Say “back to my project” to leave, or “bring in the <a href="/roles.md">Reproducer</a>” to check a result. Your agent can walk you through GitHub one step at a time, then help you put the feedback in your own words. You see the draft and decide whether to post it as a public issue under your name.</p>
 <p><a href="/manager/manager-v1.md">Manager instructions</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/issues">Read the feedback</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/issues/new">Write an issue yourself</a></p>"""),
 }
 for url, (title, desc, alternate, body) in pages.items():

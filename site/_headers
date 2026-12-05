@@ -12,3 +12,7 @@
   Content-Type: text/plain; charset=utf-8
 /manager/*.md
   Content-Type: text/markdown; charset=utf-8
+/roles.md
+  Content-Type: text/markdown; charset=utf-8
+/reviewer2/*.md
+  Content-Type: text/markdown; charset=utf-8

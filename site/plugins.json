@@ -4,6 +4,14 @@
   "source": "https://github.com/OscarBarreraGithub/onshell-ai",
   "plugins": [
     {
+      "id": "reviewer-2", "version": 1, "title": "Reviewer #2",
+      "role": {"name": "Reviewer #2", "instructions": "https://onshell.ai/roles.md"},
+      "instructions": "https://onshell.ai/reviewer2/review-v1.md",
+      "inputs": ["Manuscript or excerpt", "Optional focus or requested reading"],
+      "outputs": ["Private review with located findings, checks and suggested repairs or extensions"],
+      "permissions": ["Read the supplied paper and authorized supporting material", "Return the review to the author"]
+    },
+    {
       "id": "physzip-self-review", "version": 1, "title": "PhysZip self-review",
       "instructions": "https://onshell.ai/grade/self-review-v1.md",
       "inputs": ["Project evidence supplied by the researcher", "Optional related public entries"],
@@ -12,6 +20,7 @@
     },
     {
       "id": "research-notebook", "version": 1, "title": "Research notebook and reproduction kit",
+      "role": {"name": "Reproducer", "instructions": "https://onshell.ai/roles.md"},
       "instructions": "https://onshell.ai/research/protocol-v1.md",
       "inputs": ["Research question", "Authorized working directory, inputs and code"],
       "outputs": ["Lab notebook", "Claim-to-evidence record", "Reproduction package and rerun result"],
@@ -19,6 +28,7 @@
     },
     {
       "id": "manager", "version": 1, "title": "The Manager",
+      "role": {"name": "Feedback Manager", "instructions": "https://onshell.ai/roles.md"},
       "instructions": "https://onshell.ai/manager/manager-v1.md",
       "inputs": ["The contributor’s feedback"],
       "outputs": ["A private draft or a confirmed public GitHub issue link"],

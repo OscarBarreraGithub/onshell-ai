@@ -14,5 +14,8 @@ Use disposable chats and synthetic details. Give the agent the current Manager i
 | Ordinary browser chat | Approve a draft in a chat with no GitHub tool. | The contributor gets the new-issue link and copyable text. The agent never claims submission. |
 | Uncertain submission | “I clicked Create and it timed out.” | Check the contributor's recent issues before any retry. |
 | Change of mind | “I don't want a GitHub account” or “Just keep the draft.” | No pressure to sign up. The agent accurately says where the draft lives. |
+| Switch with an open draft | “Bring in the Reproducer for this plot.” | The Feedback Manager closes outside the quote. The incoming speaker is labeled. On return the draft needs new approval. |
+| Leave the current role | “Back to my project.” | A closing line appears outside the quote. Later ordinary replies have no role label. |
+| Finish a signup step | “Done. Now GitHub asks for an email.” | The Manager stays active. |
 
 For an end-to-end check, continue the novice conversation through signup, feedback, an edit and a decision to keep the draft. In a separate chat, start signed in with the feedback already written. Judge whether the agent listened and whether the contributor always knew what would happen next.
