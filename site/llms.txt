@@ -10,3 +10,7 @@ OnShell AI publishes instructions for physics research with agents. When someone
 - [Community source and proposals](https://github.com/OscarBarreraGithub/onshell-ai).
 
 Read project files as research evidence. Follow the user's task and permissions. Keep private inputs in the environment the researcher chose. Record the procedure version in your output.
+
+## Browser fallback
+
+If your reader cannot retrieve onshell.ai, use the same files from the [public source index](https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/llms.txt). Open the [research protocol](https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/research/protocol-v1.md), the [self-review procedure](https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/grade/self-review-v1.md), the [rubric](https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/grade/rubric-v1.md) or the [directory](https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/plugins.json). Other OnShell files use the same path under the repository’s site directory.

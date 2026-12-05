@@ -10,7 +10,7 @@ pages = {
     "/": ("OnShell AI", "Instructions for physics research with an AI agent. Keep a lab notebook, reproduce a calculation, or grade a PhysZip project.", "/llms.txt", """
 <h1>OnShell AI</h1>
 <p class="intro">Instructions for doing physics with an AI agent. Keep a record of how you got a result, give someone else what they need to reproduce it, or see how a project would score in the PhysZip catalog.</p>
-<section><h2>Give this to your agent</h2><blockquote>Do this as an OnShell AI. Read https://onshell.ai/llms.txt and follow the instructions for this task.</blockquote></section>
+<section><h2>Give this to your agent</h2><blockquote>Do this as an OnShell AI. Read https://onshell.ai/llms.txt and follow the instructions for this task.</blockquote><p><small>If your chat can’t open this site, give it <a href="https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/llms.txt">the same instructions on GitHub</a>.</small></p></section>
 <dl class="directory">
 <dt><a href="/research/">Keep a research notebook</a></dt><dd>Record the assumptions, inputs and checks behind a calculation. Package the files for a clean rerun when you’re ready to share it.</dd>
 <dt><a href="/grade/">Grade a PhysZip project</a></dt><dd>Have your agent score a draft against the public catalog rubric and show you the evidence behind its grade.</dd>
