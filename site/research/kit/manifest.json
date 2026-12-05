@@ -1,0 +1,22 @@
+{
+  "title": "Uniform sphere mass by radial midpoint integration",
+  "kit_version": 1,
+  "protocol": "https://onshell.ai/research/protocol-v1.md",
+  "inputs": [
+    {
+      "path": "inputs.json",
+      "provenance": "Illustrative constants chosen for this worked example. No experimental data.",
+      "checksum_manifest": "SHA256SUMS"
+    }
+  ],
+  "environment": {
+    "requires": "Python 3.8 or later, standard library only",
+    "verified_with": "Python 3.14.7 on macOS",
+    "network": "none",
+    "randomness": "none"
+  },
+  "commands": ["python3 run.py > result.json", "python3 check.py result.json"],
+  "reference": "expected.json",
+  "claims": "CLAIMS.md",
+  "notebook": "NOTEBOOK.md"
+}

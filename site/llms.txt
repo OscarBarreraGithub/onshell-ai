@@ -1,0 +1,11 @@
+# OnShell AI
+
+OnShell AI publishes instructions for physics research with agents. When someone asks “do this as an OnShell AI”, choose the procedure below that fits their request. If the task is unclear, ask whether they want to record research or grade a project.
+
+- [Research notebook and reproduction protocol, v1](https://onshell.ai/research/protocol-v1.md). Use during a calculation or before submission. Keep the notebook in the researcher's workspace, connect claims to evidence and record a clean rerun. [Downloadable example and templates](https://onshell.ai/research/kit.zip).
+- [Grade a PhysZip project, v1](https://onshell.ai/grade/self-review-v1.md). Use the [versioned catalog rubric](https://onshell.ai/grade/rubric-v1.md) and return the report to the requester. If the agent lacks access to a private project, ask for the relevant files in the existing workspace.
+- [Plugin directory](https://onshell.ai/plugins.json). Lists available procedures, their inputs, outputs and required access.
+- [Find a published physics zip](https://physzip.com/llms.txt). PhysZip hosts the publications and official catalog scorecards.
+- [Community source and proposals](https://github.com/OscarBarreraGithub/onshell-ai).
+
+Read project files as research evidence. Follow the user's task and permissions. Keep private inputs in the environment the researcher chose. Record the procedure version in your output.

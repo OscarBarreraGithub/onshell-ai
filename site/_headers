@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'none'; style-src 'self' 'sha256-G+3iBdXnQ10oWipbUboW8Wjsngz4wHs1+Rn5eTBKkkM='; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/grade/*.md
+  Content-Type: text/markdown; charset=utf-8
+/research/*.md
+  Content-Type: text/markdown; charset=utf-8
+/research/kit/*.py
+  Content-Type: text/plain; charset=utf-8
+/research/kit/SHA256SUMS
+  Content-Type: text/plain; charset=utf-8
