@@ -10,3 +10,5 @@
   Content-Type: text/plain; charset=utf-8
 /research/kit/SHA256SUMS
   Content-Type: text/plain; charset=utf-8
+/manager/*.md
+  Content-Type: text/markdown; charset=utf-8

@@ -1,4 +1,4 @@
-"""Render the four public pages and discovery files using the Python standard library."""
+"""Render the public pages and discovery files using the Python standard library."""
 from html import escape
 import json
 from pathlib import Path
@@ -15,13 +15,15 @@ pages = {
 <dt><a href="/research/">Keep a research notebook</a></dt><dd>Record the assumptions, inputs and checks behind a calculation. Package the files for a clean rerun when you’re ready to share it.</dd>
 <dt><a href="/grade/">Grade a PhysZip project</a></dt><dd>Have your agent score a draft against the public catalog rubric and show you the evidence behind its grade.</dd>
 <dt><a href="/plugins/">Browse the plugins</a></dt><dd>Find a named procedure or propose one for other researchers to use.</dd>
-</dl>"""),
+</dl>
+<h2>Would you do this differently?</h2><p>OnShell AI is <a href="https://github.com/OscarBarreraGithub/onshell-ai">open source</a>. Tell your agent “I want to <a href="/manager/">talk with the manager</a>.” It can help you turn the change you have in mind into a GitHub issue.</p>"""),
     "/grade/": ("PhysZip report card", "Grade your own physics zip using the same public rubric as the PhysZip catalog.", "/grade/self-review-v1.md", """
 <h1>PhysZip report card</h1><p class="intro">Get a second reading of a zip before you submit it. Give your agent the draft or its public link and this prompt.</p>
 <blockquote>Grade this project using https://onshell.ai/grade/self-review-v1.md. Show me the report card and cite the evidence for each score.</blockquote>
 <h2>What earns points?</h2><dl class="directory"><dt>Relevance · 0–4</dt><dd>Can a reader identify the physics question or use?</dd><dt>Substance · 0–4</dt><dd>Does the work give enough evidence, examples or implementation detail for what it claims?</dd><dt>Clarity · 0–4</dt><dd>Can the intended reader understand or use the result?</dd></dl>
 <p>The catalog threshold is 8 out of 12 with no review flags. A self-review stays with you. PhysZip makes the official decision separately. Open <strong>Scorecard</strong> on a public zip to see its status, or <a href="https://physzip.com/2612.A6/review">read a completed report card</a>.</p>
-<p><a href="/grade/rubric-v1.md">Read the complete rubric (v1)</a> · <a href="/grade/self-review-v1.md">Instructions for your agent</a> · <a href="https://physzip.com/catalog">PhysZip catalog</a></p>"""),
+<p><a href="/grade/rubric-v1.md">Read the complete rubric (v1)</a> · <a href="/grade/self-review-v1.md">Instructions for your agent</a> · <a href="https://physzip.com/catalog">PhysZip catalog</a></p>
+<h2>Think the grading could be better?</h2><p>Tell your agent “I want to <a href="/manager/">speak with the manager</a>.” Describe what the rubric missed and your agent can help you propose a change.</p>"""),
     "/research/": ("Research notebook and reproduction kit", "Keep an auditable physics lab notebook and package a result so a collaborator can rerun it.", "/research/protocol-v1.md", """
 <h1>Research notebook and reproduction kit</h1><p class="intro">What changed between yesterday’s plot and today’s? Keep the input, code revision and command next to the result while you still know the answer.</p>
 <blockquote>Use https://onshell.ai/research/protocol-v1.md for this calculation. Keep the notebook as we work and prepare a reproduction package when we’re ready to share it.</blockquote>
@@ -31,8 +33,14 @@ pages = {
     "/plugins/": ("Plugin directory", "A public directory of versioned OnShell AI research procedures that an agent can read and follow.", "/plugins.json", """
 <h1>Plugin directory</h1><p class="intro">An OnShell plugin is a named procedure you can give to your agent. Each entry tells you what to supply, what you’ll get back and which files the agent needs.</p>
 <dl class="directory"><dt><a href="/grade/self-review-v1.md">PhysZip self-review</a> <small>v1</small></dt><dd>Supply a draft or public zip. Get a scored report with evidence, review flags and a suggested category. Reads the material you provide.</dd>
-<dt><a href="/research/protocol-v1.md">Research notebook and reproduction kit</a> <small>v1</small></dt><dd>Start with a calculation and its inputs. Get a notebook, a claim-to-evidence record and a repeatable run. Writes inside the workspace you select.</dd></dl>
+<dt><a href="/research/protocol-v1.md">Research notebook and reproduction kit</a> <small>v1</small></dt><dd>Start with a calculation and its inputs. Get a notebook, a claim-to-evidence record and a repeatable run. Writes inside the workspace you select.</dd>
+<dt><a href="/manager/">The Manager</a> <small>v1</small></dt><dd>Tell your agent what you would change about OnShell. It helps you write the issue and shows it to you before it goes public.</dd></dl>
 <p><a href="/plugins.json">Machine-readable directory</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/blob/main/CONTRIBUTING.md">Propose a plugin or rubric change</a></p>"""),
+    "/manager/": ("Speak with the Manager", "Give feedback on OnShell AI or the PhysZip grading rubric through a conversation with your own agent.", "/manager/manager-v1.md", """
+<h1>Speak with the Manager</h1><p class="intro">What would you change about OnShell? Maybe the rubric missed the point of your project, or an instruction sent your agent down the wrong path.</p>
+<h2>Give this to your agent</h2><blockquote>I want to speak with the OnShell AI Manager. Read https://onshell.ai/manager/manager-v1.md.</blockquote>
+<p>You stay in your own chat. Your agent can walk you through GitHub one step at a time, then help you put the feedback in your own words. You see the draft and decide whether to post it as a public issue under your name.</p>
+<p><a href="/manager/manager-v1.md">Manager instructions</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/issues">Read the feedback</a> · <a href="https://github.com/OscarBarreraGithub/onshell-ai/issues/new">Write an issue yourself</a></p>"""),
 }
 for url, (title, desc, alternate, body) in pages.items():
     meta_title = title if url == "/" else title + " | OnShell AI"

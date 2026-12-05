@@ -4,4 +4,6 @@ Public research procedures for physics agents, served at https://onshell.ai. Sta
 
 The site consists of static files in `site/`. Edit shared page text and navigation in `scripts/build.py`, then run `python3 scripts/build.py`. Serve locally with `python3 -m http.server --directory site`. The production Worker serves the same directory.
 
+Tell your agent “I want to speak with the manager” to start the [feedback conversation](site/manager/manager-v1.md). The site, role instructions, grading rubric, reproduction example and maintainer tools are open source under the [MIT License](LICENSE).
+
 See [Contributing](CONTRIBUTING.md) to propose a procedure or a grading change.

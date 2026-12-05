@@ -16,6 +16,13 @@
       "inputs": ["Research question", "Authorized working directory, inputs and code"],
       "outputs": ["Lab notebook", "Claim-to-evidence record", "Reproduction package and rerun result"],
       "permissions": ["Read and write project files selected by the researcher", "Run reviewed local calculations within the researcher's authorization"]
+    },
+    {
+      "id": "manager", "version": 1, "title": "The Manager",
+      "instructions": "https://onshell.ai/manager/manager-v1.md",
+      "inputs": ["The contributor’s feedback"],
+      "outputs": ["A private draft or a confirmed public GitHub issue link"],
+      "permissions": ["Post the approved draft only with the contributor’s explicit consent and their own GitHub account"]
     }
   ]
 }
