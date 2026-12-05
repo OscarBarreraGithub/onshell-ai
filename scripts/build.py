@@ -39,9 +39,10 @@ for url, (title, desc, alternate, body) in pages.items():
     structured = {"@context":"https://schema.org","@type":"WebSite" if url == "/" else "WebPage","name":title,"url":HOST+url,"description":desc}
     mime = "application/json" if alternate.endswith(".json") else "text/plain" if alternate.endswith(".txt") else "text/markdown"
     nav = " ".join(f'<a href="{href}"' + (' aria-current="page"' if url == href else '') + f'>{label}</a>' for href, label in [("/research/","Research"),("/grade/","Report card"),("/plugins/","Plugins")])
+    verification = '<meta name="google-site-verification" content="ApM2SkkqH_amjOcoRzWhUHpHH9AdjTQyY4vkWixpZAQ">' if url == "/" else ""
     result = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(meta_title)}</title><meta name="description" content="{escape(desc, quote=True)}"><link rel="canonical" href="{HOST+url}">
+{verification}<title>{escape(meta_title)}</title><meta name="description" content="{escape(desc, quote=True)}"><link rel="canonical" href="{HOST+url}">
 <link rel="help" href="{HOST}/llms.txt" title="Agent instructions"><link rel="alternate" type="{mime}" href="{HOST+alternate}">
 <link rel="stylesheet" href="/site.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="application/ld+json">{json.dumps(structured,ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">OnShell AI</a><nav aria-label="Main">{nav}</nav></header>
