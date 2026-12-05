@@ -20,7 +20,7 @@ pages = {
 <h1>PhysZip report card</h1><p class="intro">Get a second reading of a zip before you submit it. Give your agent the draft or its public link and this prompt.</p>
 <blockquote>Grade this project using https://onshell.ai/grade/self-review-v1.md. Show me the report card and cite the evidence for each score.</blockquote>
 <h2>What earns points?</h2><dl class="directory"><dt>Relevance · 0–4</dt><dd>Can a reader identify the physics question or use?</dd><dt>Substance · 0–4</dt><dd>Does the work give enough evidence, examples or implementation detail for what it claims?</dd><dt>Clarity · 0–4</dt><dd>Can the intended reader understand or use the result?</dd></dl>
-<p>The catalog threshold is 8 out of 12 with no review flags. A self-review stays with you. PhysZip makes the official decision separately.</p>
+<p>The catalog threshold is 8 out of 12 with no review flags. A self-review stays with you. PhysZip makes the official decision separately. Open <strong>Scorecard</strong> on a public zip to see its status, or <a href="https://physzip.com/2612.A6/review">read a completed report card</a>.</p>
 <p><a href="/grade/rubric-v1.md">Read the complete rubric (v1)</a> · <a href="/grade/self-review-v1.md">Instructions for your agent</a> · <a href="https://physzip.com/catalog">PhysZip catalog</a></p>"""),
     "/research/": ("Research notebook and reproduction kit", "Keep an auditable physics lab notebook and package a result so a collaborator can rerun it.", "/research/protocol-v1.md", """
 <h1>Research notebook and reproduction kit</h1><p class="intro">What changed between yesterday’s plot and today’s? Keep the input, code revision and command next to the result while you still know the answer.</p>
