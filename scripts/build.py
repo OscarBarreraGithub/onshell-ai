@@ -7,17 +7,8 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 HOST = "https://onshell.ai"
 SOURCE = "https://github.com/OscarBarreraGithub/onshell-ai"
 pages = {
-    "/": ("OnShell AI", "Instructions for physics research with an AI agent. Keep a lab notebook, reproduce a calculation, or grade a PhysZip project.", "/llms.txt", """
-<h1>OnShell AI</h1>
-<p class="intro">Instructions for doing physics with an AI agent. Keep a record of how you got a result, give someone else what they need to reproduce it, or see how a project would score in the PhysZip catalog.</p>
-<section><h2>Give this to your agent</h2><blockquote>Do this as an OnShell AI. Read https://onshell.ai/llms.txt and follow the instructions for this task.</blockquote><p><small>If your chat can’t open this site, give it <a href="https://raw.githubusercontent.com/OscarBarreraGithub/onshell-ai/main/site/llms.txt">the same instructions on GitHub</a>.</small></p></section>
-<dl class="directory">
-<dt><a href="/research/">Keep a research notebook</a></dt><dd>Record the assumptions, inputs and checks behind a calculation. Package the files for a clean rerun when you’re ready to share it.</dd>
-<dt><a href="/reviewer2/">Bring in Reviewer #2</a></dt><dd>Find mistakes in a draft, check a derivation, or ask what would make the paper more ambitious.</dd>
-<dt><a href="/grade/">Grade a PhysZip project</a></dt><dd>Have your agent score a draft against the public catalog rubric and show you the evidence behind its grade.</dd>
-<dt><a href="/plugins/">Browse the plugins</a></dt><dd>Find a named procedure or propose one for other researchers to use.</dd>
-</dl>
-<h2>Would you do this differently?</h2><p>OnShell AI is <a href="https://github.com/OscarBarreraGithub/onshell-ai">open source</a>. Tell your agent “I want to <a href="/manager/">talk with the manager</a>.” It can help you turn the change you have in mind into a GitHub issue.</p>"""),
+    "/": ("OnShell AI", "In development. For now, check out phys.zip or physzip.com.", "/llms.txt", """
+<p>In development. For now, check out <a href="https://phys.zip/">phys.zip</a> or <a href="https://physzip.com/">physzip.com</a>.</p>"""),
     "/grade/": ("PhysZip report card", "Grade your own physics zip using the same public rubric as the PhysZip catalog.", "/grade/self-review-v1.md", """
 <h1>PhysZip report card</h1><p class="intro">Get a second reading of a zip before you submit it. Give your agent the draft or its public link and this prompt.</p>
 <blockquote>Grade this project using https://onshell.ai/grade/self-review-v1.md. Show me the report card and cite the evidence for each score.</blockquote>
@@ -59,13 +50,16 @@ for url, (title, desc, alternate, body) in pages.items():
     mime = "application/json" if alternate.endswith(".json") else "text/plain" if alternate.endswith(".txt") else "text/markdown"
     nav = " ".join(f'<a href="{href}"' + (' aria-current="page"' if url == href else '') + f'>{label}</a>' for href, label in [("/research/","Research"),("/grade/","Report card"),("/plugins/","Plugins")])
     verification = '<meta name="google-site-verification" content="ApM2SkkqH_amjOcoRzWhUHpHH9AdjTQyY4vkWixpZAQ">' if url == "/" else ""
+    content = f'<main id="main">{body.strip()}</main>'
+    if url != "/":
+        content = f'''<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">OnShell AI</a><nav aria-label="Main">{nav}</nav></header>
+{content}<footer><a href="/llms.txt">Agent instructions</a><a href="{SOURCE}">Community source</a></footer>'''
     result = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {verification}<title>{escape(meta_title)}</title><meta name="description" content="{escape(desc, quote=True)}"><link rel="canonical" href="{HOST+url}">
 <link rel="help" href="{HOST}/llms.txt" title="Agent instructions"><link rel="alternate" type="{mime}" href="{HOST+alternate}">
 <link rel="stylesheet" href="/site.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="application/ld+json">{json.dumps(structured,ensure_ascii=False)}</script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="/">OnShell AI</a><nav aria-label="Main">{nav}</nav></header>
-<main id="main">{body.strip()}</main><footer><a href="/llms.txt">Agent instructions</a><a href="{SOURCE}">Community source</a></footer></body></html>
+<body>{content}</body></html>
 """
     (SITE / url.strip("/") / "index.html").write_text(result)
 (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{HOST+p}</loc></url>' for p in pages) + '</urlset>\n')
